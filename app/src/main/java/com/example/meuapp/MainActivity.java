@@ -10,6 +10,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.Random;
+
 public class MainActivity extends AppCompatActivity {
 
     Button b;
@@ -26,9 +28,10 @@ public class MainActivity extends AppCompatActivity {
         b.setOnClickListener(v -> {
 
             cont++;
-            tv.setText(Integer.toString(cont));
-
-           // b.setText("Mudou aqui");
+            Random random = new Random();
+            int r=random.nextInt();
+            tv.setText(Integer.toString(r));
+            b.setText("Mudou aqui");
 
         });
 
