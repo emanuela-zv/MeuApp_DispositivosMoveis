@@ -2,6 +2,7 @@ package com.example.meuapp;
 
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -16,6 +17,7 @@ public class MainActivity extends AppCompatActivity {
 
     Button b;
     int cont=0;
+    EditText edmin, edmax;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,14 +26,36 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         TextView tv = findViewById(R.id.textView);
+
+        edmin=findViewById(R.id.edMin);
+        edmax=findViewById(R.id.edMax);
+
         b=findViewById(R.id.button);
         b.setOnClickListener(v -> {
 
-            cont++;
+            String minStr=edmin.getText().toString();
+            String maxStr=edmax.getText().toString();
+
+            if(minStr.isEmpty()){
+                edmin.setError("Informe o valor mínimo");
+                edmin.requestFocus();
+                return;
+            }
+            if(maxStr.isEmpty()){
+                edmax.setError("Informe o valor máximo");
+                edmax.requestFocus();
+                return;
+            }
+
+            int min = Integer.parseInt(minStr);
+            int max = Integer.parseInt(maxStr);
+
             Random random = new Random();
-            int r=random.nextInt();
+            int r=random.nextInt(min, max);
             tv.setText(Integer.toString(r));
-            b.setText("Mudou aqui");
+
+
+
 
         });
 
