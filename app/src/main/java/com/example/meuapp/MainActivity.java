@@ -1,6 +1,7 @@
 package com.example.meuapp;
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -53,7 +54,6 @@ public class MainActivity extends AppCompatActivity {
 
         bntCalcularImc.setOnClickListener(v -> {
 
-
             String alturaS = altura.getText().toString();
             String pesoS = peso.getText().toString();
 
@@ -101,7 +101,16 @@ public class MainActivity extends AppCompatActivity {
                 imcClassificacao.setText("Classificação = Obesidade grau 3");
             }
 
-        });
+            Intent intent = new Intent(getApplicationContext(), ActivityResultado.class);
 
+            alturaF = Double.parseDouble(alturaS);
+            pesoF = Double.parseDouble(pesoS);
+
+            intent.putExtra("Altura", alturaF);
+            intent.putExtra("Peso", pesoF);
+
+            startActivity(intent);
+
+        });
     }
 }
