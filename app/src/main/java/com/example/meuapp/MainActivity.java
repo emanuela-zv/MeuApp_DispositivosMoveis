@@ -1,10 +1,16 @@
 package com.example.meuapp;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.ArrayAdapter;
 import android.widget.ListView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -16,20 +22,17 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        lv=findViewById(R.id.listview);
+        lv=findViewById(R.id.listView);
 
-        //Recuperar dados datasource
-
-        PlanetaController pcontroller =new PlanetaController();
+        //Recuperar dados datasourse
+        PlanetaController pcontroller=new PlanetaController();
 
         AdapterPlaneta adaptador = new AdapterPlaneta(
                 this,
-                //xml,
-                pcontroller.listaPlanetas();
-        )
+                R.layout.item_lista,
+                pcontroller.listaPlanetas());
 
         lv.setAdapter(adaptador);
-
 
     }
 }
