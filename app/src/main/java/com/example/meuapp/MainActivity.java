@@ -7,7 +7,10 @@ import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.ArrayAdapter;
+import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.ListView;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,6 +25,9 @@ import kotlin.Suppress;
 public class MainActivity extends AppCompatActivity {
 
     SQLiteDatabase sqLiteDatabase;
+    ImageButton buttonSalvar;
+    EditText editText;
+    ArrayAdapter<String> adapter;
 
 
     @Override
@@ -29,6 +35,9 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+
+        //Inicializar o banco de dados ou abrir caso o mesmo não exista
         sqLiteDatabase = openOrCreateDatabase("notas", MODE_PRIVATE, null);
 
         sqLiteDatabase.execSQL("CREATE TABLE IF NOT EXISTS notas (id INTEGER PRIMARY KEY AUTOINCREMENT, titulo TEXT, nota TEXT)");
@@ -37,15 +46,27 @@ public class MainActivity extends AppCompatActivity {
         sqLiteDatabase.execSQL("INSERT INTO notas VALUES (1,' "+titulo+"', '')");*/
 
         /* nomeColuna, valor*/
-        ContentValues contentValues = new ContentValues();
-        contentValues.put("titulo", "Joãs");
-        contentValues.put("nota", "77777777");
+//        ContentValues contentValues = new ContentValues();
+//        contentValues.put("titulo", "João");
+//        contentValues.put("nota", "77777777");
 
-        sqLiteDatabase.insert("notas", null, contentValues);
+        editText = findViewById(R.id.editText);
+        buttonSalvar = findViewById(R.id.imageButton);
 
-        ListView lv=findViewById(R.id.listview);
+        buttonSalvar.setOnClickListener(e-> {
+            ContentValues contentValues = new ContentValues();
+            contentValues.put("titulo", editText.getText().toString());
+            contentValues.put("nota", editText.getText().toString());
+            sqLiteDatabase.insert("notas", null, contentValues);
+            listagem();
 
-        //Recuperar dados do sqlit
+        });
+
+        listagem();
+
+    }
+
+    public void listagem(){
 
         Cursor c = sqLiteDatabase.rawQuery("SELECT id, id*10, titulo, nota FROM notas", null);
         // Cursor c= sqLiteDatabase.rawQuery("SELECT * FROM notas", null);
@@ -62,15 +83,19 @@ public class MainActivity extends AppCompatActivity {
             Nota n = new Nota(id,titulo,nota);
             listaNotas.add(n);
             Log.d("SELECT", Integer.toString(id) + "," + titulo + ", " + nota);
+
             c.moveToNext();
+
         }
 
+        ListView lv=findViewById(R.id.listview);
         ArrayList<String> listaTitulos = new ArrayList<>();
         for(Nota nota : listaNotas){
             listaTitulos.add(nota.titulo);
         }
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,android.R.layout.simple_list_item_1,android.R.id.text1,listaTitulos);
+        adapter = new ArrayAdapter<>(this,android.R.layout.simple_list_item_1,android.R.id.text1,listaTitulos);
         lv.setAdapter(adapter);
+
     }
 
 }
